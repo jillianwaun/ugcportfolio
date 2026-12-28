@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jillian's Recipe Box</title>
+<meta name="description" content="Jillian — UGC creator for food and CPG brands. Recipe-led vertical video and product photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a recipe box. Tabbed dividers are the nav; every page is a ruled index card on a blush ground. */
+  --blush:#E8C9C4;      /* page ground, Praline pink */
+  --card:#F7F0E3;       /* aged index card */
+  --mustard:#E4BE68;    /* stained divider card */
+  --ink:#33241D;        /* cocoa ink */
+  --cherry:#9B2C24;     /* stamp red, card margin line */
+  --rule:#B7C9D3;       /* faded blue card rules */
+  --muted:#6B5549;
+  --display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --script:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --body:"DM Sans", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{background:var(--blush)}
+body{margin:0;background:var(--blush);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100%}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,video{max-width:100%;display:block}
+a{color:var(--cherry)}
+:focus-visible{outline:2px dashed var(--cherry);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 18px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .s{font-family:var(--script);font-weight:600;font-size:40px;color:var(--cherry);line-height:1}
+.logo .n{font-family:var(--display);font-size:30px;font-style:italic}
+.mast .mono{color:var(--muted)}
+
+/* ---------- divider tabs (nav) ---------- */
+.tabs{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;scrollbar-width:none;padding-top:6px;margin-bottom:-1px;position:relative;z-index:2}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);
+  background:var(--mustard);padding:12px 18px 10px;border-radius:10px 10px 0 0;border:1px solid rgba(51,36,29,.18);border-bottom:0;min-height:44px;display:flex;align-items:center;gap:8px;
+  box-shadow:inset 0 -6px 10px -8px rgba(51,36,29,.35);transition:transform .15s}
+.tab:nth-child(2){background:#EBCB86}.tab:nth-child(3){background:#DFB65E}.tab:nth-child(4){background:#E8C478}.tab:nth-child(5){background:#E2BA63}
+.tab b{font-weight:500;color:var(--cherry)}
+.tab:hover{transform:translateY(-3px)}
+.tab[aria-current="page"]{background:var(--card);box-shadow:none;transform:translateY(-4px);padding-bottom:14px}
+
+/* ---------- the card ---------- */
+.card{position:relative;background:var(--card);border:1px solid rgba(51,36,29,.16);border-radius:4px 4px 6px 6px;
+  box-shadow:0 1px 0 rgba(51,36,29,.08),0 18px 40px -18px rgba(51,36,29,.45);
+  background-image:linear-gradient(var(--card),var(--card)),repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);
+  background-size:100% 88px,100% 100%;background-repeat:no-repeat,repeat}
+.card::before{content:"";position:absolute;left:0;right:0;top:88px;height:2px;background:var(--cherry);opacity:.55}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 30% 22% at 92% 8%,rgba(196,150,70,.18),transparent 70%),radial-gradient(ellipse 25% 18% at 6% 92%,rgba(196,150,70,.14),transparent 70%)}
+.card-head{height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 40px}
+.card-head .mono{color:var(--muted)}
+.card-body{padding:40px 40px 56px;position:relative;z-index:1}
+.holes{display:flex;gap:120px}
+.holes i{width:16px;height:16px;border-radius:50%;background:var(--blush);box-shadow:inset 0 2px 3px rgba(51,36,29,.35)}
+
+section[data-page]{display:none}
+section[data-page].on{display:block;animation:slip .35s ease-out}
+@keyframes slip{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){section[data-page].on{animation:none}.tab{transition:none}}
+
+/* ---------- shared bits ---------- */
+.script{font-family:var(--script);font-weight:600;color:var(--cherry);font-size:38px;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--card)}
+.btn:hover{background:var(--cherry);border-color:var(--cherry);color:var(--card)}
+.stamp{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cherry);border:2px solid var(--cherry);border-radius:4px;padding:6px 10px;transform:rotate(-4deg);opacity:.85}
+.polaroid{background:#FBF8F2;padding:12px 12px 14px;box-shadow:0 14px 30px -14px rgba(51,36,29,.5);border:1px solid rgba(51,36,29,.08)}
+.polaroid figcaption,.polaroid .cap{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:12px;color:var(--ink)}
+figure{margin:0}
+
+/* ---------- home ---------- */
+.hero{max-width:900px}
+.hero h1{font-size:clamp(64px,11vw,148px);letter-spacing:-.02em;margin:6px 0 18px}
+.hero h1 em{color:var(--cherry)}
+.hero .lede{font-size:21px;max-width:30ch;line-height:1.4}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .meta{margin-top:28px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.pantry{margin-top:72px;border-top:1px dashed rgba(51,36,29,.35);padding-top:24px}
+.pantry h2{font-size:clamp(40px,5vw,60px);margin:6px 0 4px}
+.pantry .sub{color:var(--muted)}
+.jars{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.jars li{background:#FBF8F2;border:1px solid rgba(51,36,29,.14);min-height:104px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;position:relative}
+.jars li::before{content:"";position:absolute;inset:6px;border:1px solid rgba(155,44,36,.22);pointer-events:none}
+.jars img{max-height:56px;max-width:80%;object-fit:contain}
+.jars span{font-family:var(--display);font-style:italic;font-size:24px;line-height:1.1}
+
+.hello{margin-top:72px;display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.hello .polaroid{transform:rotate(-2deg)}
+.hello .polaroid img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.hello h2{font-size:clamp(44px,5.5vw,72px);margin:8px 0 18px}
+.hello p{font-size:19px;max-width:52ch;margin-bottom:22px}
+
+/* ---------- reels ---------- */
+.page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.page-title h2{font-size:clamp(52px,8vw,104px);letter-spacing:-.02em}
+.page-title h2 em{color:var(--cherry)}
+.page-title p{max-width:42ch;color:var(--muted)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.reel{background:#FBF8F2;border:1px solid rgba(51,36,29,.1);padding:12px 12px 0;box-shadow:0 10px 24px -14px rgba(51,36,29,.45);margin:0}
+.reel .frame{position:relative;background:var(--blush)}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--blush)}
+.reel .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(251,248,242,.92);color:var(--cherry);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(51,36,29,.3)}
+.reel .play svg{width:22px;height:22px;margin-left:4px}
+.reel .play[hidden]{display:none}
+.reel figcaption{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:14px 2px 16px}
+.reel figcaption span:last-child{color:var(--muted);white-space:nowrap}
+
+/* ---------- stills ---------- */
+.stills{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:start}
+.stills .polaroid:nth-child(1){grid-column:1/5;transform:rotate(-1.5deg)}
+.stills .polaroid:nth-child(2){grid-column:5/9;margin-top:60px;transform:rotate(1.2deg)}
+.stills .polaroid:nth-child(3){grid-column:9/13;margin-top:20px;transform:rotate(-1deg)}
+.stills .polaroid:nth-child(4){grid-column:1/5;transform:rotate(1.4deg)}
+.stills .polaroid:nth-child(5){grid-column:5/9;margin-top:30px;transform:rotate(-1.2deg)}
+.stills .polaroid:nth-child(6){grid-column:9/13;transform:rotate(.8deg)}
+.stills img{width:100%;object-fit:cover;aspect-ratio:4/5}
+.stills .cap small{display:block;color:var(--muted);letter-spacing:.08em;font-size:11px;margin-top:2px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.about .polaroid{transform:rotate(-2deg);max-width:380px}
+.about .polaroid img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.about h2{font-size:clamp(52px,7vw,92px);margin:8px 0 22px}
+.about .bio{display:grid;gap:16px;max-width:60ch;font-size:18px}
+.method{margin-top:56px}
+.method h3{font-size:44px;margin-bottom:6px}
+.method ol{list-style:none;counter-reset:m;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.method li{counter-increment:m;display:grid;grid-template-columns:52px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.method li::before{content:counter(m,decimal-leading-zero);font-family:var(--display);font-size:36px;color:var(--cherry);line-height:1}
+.method li b{font-family:var(--display);font-weight:400;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
+.method li span{font-size:15px;color:var(--muted)}
+.method .fine{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* ---------- contact ---------- */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.order h2{font-size:clamp(60px,9vw,120px);letter-spacing:-.02em}
+.order h2 em{color:var(--cherry)}
+.order .lede{font-size:19px;max-width:36ch;margin-top:18px}
+.ticket{background:#FBF8F2;border:1px solid rgba(51,36,29,.16);padding:28px;position:relative}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 8px 8px,transparent 6px,#FBF8F2 6.5px) 0 0/16px 8px repeat-x}
+.ticket .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px dashed rgba(51,36,29,.3)}
+.ticket .row:last-of-type{border-bottom:0}
+.ticket .val{font-family:var(--display);font-size:26px;word-break:break-all}
+.ticket h3{font-size:30px;margin:26px 0 10px}
+.ticket ul{margin:0;padding-left:20px;font-size:15px;color:var(--muted);display:grid;gap:6px}
+.copied{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--cherry);min-height:16px}
+
+footer{padding:28px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .about,.order,.hello{grid-template-columns:1fr}
+  .hello .polaroid{max-width:300px}
+  .reels{grid-template-columns:repeat(2,1fr);gap:14px}
+  .method ol{grid-template-columns:1fr}
+  .stills{grid-template-columns:repeat(2,1fr);gap:22px}
+  .stills .polaroid:nth-child(n){grid-column:auto;margin-top:0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 14px}
+  .logo .s{font-size:30px}.logo .n{font-size:24px}
+  .mast{padding-top:20px}
+  .card-head{padding:0 18px}.holes{gap:56px}
+  .card-head .mono:last-child{display:none}
+  .card-body{padding:28px 18px 40px}
+  .reel{padding:8px 8px 0}
+  .reel figcaption{font-size:10px;flex-direction:column;gap:2px}
+  .jars{grid-template-columns:repeat(2,1fr)}
+  .stills{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <a class="logo" href="#home"><span class="s">From the kitchen of</span><span class="n">Jillian</span></a>
+    <span class="mono">UGC creator · Food &amp; CPG · Jacksonville, FL</span>
+  </header>
+
+  <nav class="tabs" aria-label="Portfolio sections">
+    <a class="tab" href="#home" data-tab="home"><b>A</b> Start from Scratch</a>
+    <a class="tab" href="#reels" data-tab="reels"><b>B</b> Reels</a>
+    <a class="tab" href="#stills" data-tab="stills"><b>C</b> Stills</a>
+    <a class="tab" href="#about" data-tab="about"><b>D</b> The Cook</a>
+    <a class="tab" href="#contact" data-tab="contact"><b>E</b> Order Up</a>
+  </nav>
+
+  <main class="card">
+    <div class="card-head" aria-hidden="true">
+      <span class="mono" id="cardLabel">Card A · Start from Scratch</span>
+      <span class="holes"><i></i><i></i></span>
+      <span class="mono">Tested in Jillian's kitchen</span>
+    </div>
+
+    <!-- ================= A · HOME ================= -->
+    <section class="card-body on" data-page="home" aria-labelledby="h-home">
+      <div class="hero">
+        <span class="script">Recipes that sell the product</span>
+        <h1 id="h-home">Food UGC, made from <em>scratch.</em></h1>
+        <p class="lede">Scroll-stopping recipe videos and styled stills for food and CPG brands, from a creator who runs the social accounts on the other side of the brief.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#reels">See the reels</a>
+          <a class="btn" href="#contact">Book a recipe</a>
+        </div>
+      </div>
+
+      <div class="pantry">
+        <span class="mono" style="color:var(--cherry)">In the pantry</span>
+        <h2>Brands I've worked with</h2>
+        <ul class="jars">
+          <li><span>DrinkAde</span></li>
+          <li><span>Peanut Butter &amp; Co.</span></li>
+          <li><span>Dandies</span></li>
+          <li><span>Gallivant</span></li>
+          <li><span>Tamalitoz</span></li>
+          <li><span>Deadless</span></li>
+          <li><span>Dixie Grace's Boiled Peanuts</span></li>
+          <li><span>Munk Pack</span></li>
+          <li><span>Yuca Balls</span></li>
+          <li><span>Bread SRSLY</span></li>
+          <li><span>Boostcous</span></li>
+        </ul>
+      </div>
+
+      <div class="hello">
+        <figure class="polaroid"><span class="tape" aria-hidden="true"></span><img src="media/headshot.jpg" alt="Portrait of Jillian" loading="lazy"><figcaption>Jillian · Jacksonville, FL</figcaption></figure>
+        <div>
+          <span class="script">Hi, I'm Jillian</span>
+          <h2>Quick clips, simple recipes</h2>
+          <p>I focus on quick clips and simple but delicious recipes anyone can follow. I'm a full-time freelance social media manager and content creator for food and CPG brands, so I know what works.</p>
+          <a class="btn" href="#about">Meet the cook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= B · REELS ================= -->
+    <section class="card-body" data-page="reels" aria-labelledby="h-reels">
+      <div class="page-title">
+        <h2 id="h-reels">Reels</h2>
+        <p>Tap any reel to play with sound.</p>
+      </div>
+      <div class="reels">
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/bread-srsly-avo-toast.mp4" poster="media/bread-srsly-avo-toast.jpg" playsinline preload="none" aria-label="Reel featuring Bread SRSLY"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Bread SRSLY"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Bread SRSLY</span><span>No. 01</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/boostcous.mp4" poster="media/boostcous.jpg" playsinline preload="none" aria-label="Reel featuring Boostcous"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Boostcous"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Boostcous</span><span>No. 02</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/drinkade.mp4" poster="media/drinkade.jpg" playsinline preload="none" aria-label="Reel featuring DrinkAde"></video>
+            <button class="play" type="button" aria-label="Play reel featuring DrinkAde"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>DrinkAde</span><span>No. 03</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/pb-cocoa.mp4" poster="media/pb-cocoa.jpg" playsinline preload="none" aria-label="Reel featuring Peanut Butter &amp; Co. × Dandies"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Peanut Butter &amp; Co. × Dandies"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Peanut Butter &amp; Co. × Dandies</span><span>No. 04</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/yuca-balls.mp4" poster="media/yuca-balls.jpg" playsinline preload="none" aria-label="Reel featuring Yuca Balls"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Yuca Balls"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Yuca Balls</span><span>No. 05</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/bread-srsly-skeptic.mp4" poster="media/bread-srsly-skeptic.jpg" playsinline preload="none" aria-label="Reel featuring Bread SRSLY"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Bread SRSLY"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Bread SRSLY</span><span>No. 06</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/pb-sunday-night.mp4" poster="media/pb-sunday-night.jpg" playsinline preload="none" aria-label="Reel featuring Peanut Butter &amp; Co. × Sunday Night Foods"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Peanut Butter &amp; Co. × Sunday Night Foods"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Peanut Butter &amp; Co. × Sunday Night Foods</span><span>No. 07</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/pb-blossoms.mp4" poster="media/pb-blossoms.jpg" playsinline preload="none" aria-label="Reel featuring an unaffiliated brand"></video>
+            <button class="play" type="button" aria-label="Play reel featuring an unaffiliated brand"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Unaffiliated</span><span>No. 08</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="frame">
+            <video src="media/croissant.mp4" poster="media/croissant.jpg" playsinline preload="none" aria-label="Reel featuring Crow &amp; Moss Bakery"></video>
+            <button class="play" type="button" aria-label="Play reel featuring Crow &amp; Moss Bakery"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+          </div>
+          <figcaption><span>Crow &amp; Moss Bakery</span><span>No. 09</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= C · STILLS ================= -->
+    <section class="card-body" data-page="stills" aria-labelledby="h-stills">
+      <div class="page-title">
+        <h2 id="h-stills">Stills</h2>
+        <p>Styled product and lifestyle photography. Stills can be added to any video package.</p>
+      </div>
+      <div class="stills">
+        <figure class="polaroid"><img src="media/sundae-cover.jpg" alt="Vanilla ice cream sundae topped with caramel pretzel pieces, Gallivant pint and Tamalitoz bag behind" loading="lazy"><figcaption class="cap">Scoop, meet crunch<small>Gallivant × Tamalitoz · Product photo</small></figcaption></figure>
+        <figure class="polaroid"><img src="media/sundae-texture.jpg" alt="Close-up of vanilla ice cream with chocolate-caramel pretzels folded in" loading="lazy"><figcaption class="cap">Close enough to taste<small>Texture macro · Product photo</small></figcaption></figure>
+        <figure class="polaroid"><img src="media/greater-knead.jpg" alt="Jillian laughing in her kitchen holding a bag of The Greater Knead cinnamon sugar soft pretzel nuggets" loading="lazy"><figcaption class="cap">Snack o'clock<small>The Greater Knead · Lifestyle photo</small></figcaption></figure>
+        <figure class="polaroid"><img src="media/pb-smores.jpg" alt="Hand holding a stacked peanut butter s'more dripping outdoors in front of a barn" loading="lazy"><figcaption class="cap">Meltdown<small>Peanut Butter &amp; Co. × XO Marshmallow · Product photo</small></figcaption></figure>
+        <figure class="polaroid"><img src="media/snack-board.jpg" alt="Candlelit snack board with hummus, peppers, cucumber, pretzels, popcorn and cookies" loading="lazy"><figcaption class="cap">Movie night, by candlelight<small>Snack board · Lifestyle photo</small></figcaption></figure>
+        <figure class="polaroid"><img src="media/deadless.jpg" alt="A can of Deadless Evil Island on an Adirondack chair next to a dog in a bandana" loading="lazy"><figcaption class="cap">Party on, pup<small>Deadless · Product photo</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= D · ABOUT ================= -->
+    <section class="card-body" data-page="about" aria-labelledby="h-about">
+      <div class="about">
+        <figure class="polaroid"><img src="media/headshot.jpg" alt="Portrait of Jillian" loading="lazy"><figcaption>The cook · Jacksonville, FL</figcaption></figure>
+        <div>
+          <span class="script">Hi, I'm Jillian</span>
+          <h2 id="h-about">The cook behind the camera</h2>
+          <div class="bio">
+            <p>I'm a full-time freelance social media manager and content creator for food and CPG brands, based in Jacksonville, FL.</p>
+            <p>My content is built on quick clips and simple but delicious recipes anyone can follow. A handful of ingredients, clear steps, and one hero moment that makes people want to make it tonight. Your product is always the star: in hand, in focus, and easy to read on a phone screen.</p>
+            <p>Because I manage brand accounts every day, from strategy and copywriting to partnerships and analytics, I know what a brand needs once content leaves my kitchen. That means a hook that stops the scroll, a clear call to action, and footage that works in organic posts and paid ads alike.</p>
+            <p>My kitchen leans cozy, seasonal and better-for-you, with plenty of room for dessert.</p>
+          </div>
+        </div>
+      </div>
+      <div class="method">
+        <h3>On the menu</h3>
+        <span class="mono" style="color:var(--muted)">Method · what a brand can order</span>
+        <ol>
+          <li><div><b>Recipe reels</b><span>15–60s vertical recipe demos built around your product, edited with captions.</span></div></li>
+          <li><div><b>Hook variations</b><span>One video, several opening hooks, so your team can test what wins in paid.</span></div></li>
+          <li><div><b>Talking head and first taste</b><span>On-camera reactions, reviews and problem-to-solution scripts.</span></div></li>
+          <li><div><b>Product stills</b><span>Styled photography and hero shots to pair with any video.</span></div></li>
+          <li><div><b>Raw footage</b><span>Unedited clips delivered alongside edits for your in-house team.</span></div></li>
+          <li><div><b>Usage rights</b><span>Organic, paid and whitelisting terms scoped to your campaign.</span></div></li>
+        </ol>
+        <p class="fine">Rates and usage terms are quoted per project. Ask for the current rate card.</p>
+      </div>
+    </section>
+
+    <!-- ================= E · CONTACT ================= -->
+    <section class="card-body" data-page="contact" aria-labelledby="h-contact">
+      <div class="order">
+        <div>
+          <span class="script">Let's cook something up</span>
+          <h2 id="h-contact">Order <em>up.</em></h2>
+          <p class="lede">Send a quick brief and I'll come back with ideas, timing and a quote.</p>
+        </div>
+        <div class="ticket">
+          <span class="mono" style="color:var(--cherry)">Ticket · New brief</span>
+          <div class="row"><div><span class="mono" style="color:var(--muted)">Email</span><div class="val" id="email">jillian@111social.com</div></div><button class="btn" type="button" id="copyEmail">Copy email</button></div>
+          <div class="row"><div><span class="mono" style="color:var(--muted)">Instagram</span><div class="val"><a href="https://www.instagram.com/jillianwaun/">@jillianwaun</a></div><div class="val"><a href="https://www.instagram.com/wifeymaterialkitchen/">@wifeymaterialkitchen</a></div></div></div>
+          <p class="copied" id="copied" aria-live="polite"></p>
+          <h3>What to include</h3>
+          <ul>
+            <li>Your product and where it's sold</li>
+            <li>Number of videos and stills</li>
+            <li>Organic, paid, or both, and for how long</li>
+            <li>Your timeline and any must-say claims</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono"><span>© Jillian · Food &amp; CPG UGC</span><span>Tested in Jillian's kitchen</span></footer>
+</div>
+
+<script>
+(function(){
+  var pages=["home","reels","stills","about","contact"];
+  var labels={home:"Card A · Start from Scratch",reels:"Card B · Reels",stills:"Card C · Stills",about:"Card D · The Cook",contact:"Card E · Order Up"};
+  function show(){
+    var id=(location.hash||"#home").slice(1); if(pages.indexOf(id)<0) id="home";
+    document.querySelectorAll("section[data-page]").forEach(function(s){s.classList.toggle("on",s.dataset.page===id)});
+    document.querySelectorAll(".tab").forEach(function(t){ if(t.dataset.tab===id) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+    document.getElementById("cardLabel").textContent=labels[id];
+    document.querySelectorAll("section:not(.on) video").forEach(function(v){ if(!v.paused) v.pause(); });
+    document.title=(id==="home"?"Jillian's Recipe Box":labels[id].split("· ")[1]+" · Jillian's Recipe Box");
+  }
+  window.addEventListener("hashchange",function(){show();window.scrollTo(0,0)});
+  show();
+  // one reel plays at a time
+  document.querySelectorAll(".reel").forEach(function(r){
+    var v=r.querySelector("video"), b=r.querySelector(".play");
+    b.addEventListener("click",function(){ v.controls=true; b.hidden=true; v.play().catch(function(){}); });
+    v.addEventListener("play",function(){ b.hidden=true; document.querySelectorAll(".reel video").forEach(function(o){ if(o!==v) o.pause(); }); });
+  });
+  document.getElementById("copyEmail").addEventListener("click",function(){
+    var t=document.getElementById("email").textContent, out=document.getElementById("copied");
+    try{ navigator.clipboard.writeText(t).then(function(){out.textContent="Copied to clipboard"},function(){out.textContent="Copy failed. Select the address above instead."}); }
+    catch(e){ out.textContent="Copy failed. Select the address above instead."; }
+  });
+})();
+</script>
+</body>
+</html>
